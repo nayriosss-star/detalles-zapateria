@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Tienda de Zapatos</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+}
+
+h1 {
+    background-color: #222;
+    color: white;
+    padding: 15px;
+}
+
+.filtros {
+    margin: 20px;
+}
+
+.productos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.producto {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 15px;
+    width: 220px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+button {
+    background: black;
+    color: white;
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: gray;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Zapatos Nayla</h1>
+
+<div class="filtros">
+<label><b>Filtrar por talle:</b></label>
+
+<select id="filtro" onchange="filtrar()">
+    <option value="todos">Todos</option>
+    <option value="36">36</option>
+    <option value="37">37</option>
+    <option value="38">38</option>
+    <option value="39">39</option>
+</select>
+</div>
+
+<div class="productos">
+
+<!-- Producto 1 -->
+<div class="producto" data-talles="36,37,38">
+    <h3>Zapatilla Blanca</h3>
+    <img src="https://via.placeholder.com/200">
+    <p>Precio: $25.000</p>
+    <p>Talles: 36 - 37 - 38</p>
+    <button>Ver más</button>
+</div>
+
+<!-- Producto 2 -->
+<div class="producto" data-talles="38,39">
+    <h3>Bota Negra</h3>
+    <img src="https://via.placeholder.com/200">
+    <p>Precio: $40.000</p>
+    <p>Talles: 38 - 39</p>
+    <button>Ver más</button>
+</div>
+
+<!-- Producto 3 -->
+<div class="producto" data-talles="36,39">
+    <h3>Zapato Deportivo</h3>
+    <img src="https://via.placeholder.com/200">
+    <p>Precio: $30.000</p>
+    <p>Talles: 36 - 39</p>
+    <button>Ver más</button>
+</div>
+
+</div>
+
+<script>
+function filtrar() {
+    let filtro = document.getElementById("filtro").value;
+    let productos = document.getElementsByClassName("producto");
+
+    for (let i = 0; i < productos.length; i++) {
+        let talles = productos[i].getAttribute("data-talles").split(",");
+
+        if (filtro === "todos" || talles.includes(filtro)) {
+            productos[i].style.display = "block";
+        } else {
+            productos[i].style.display = "none";
+        }
+    }
+}
+</script>
+
+</body>
+</html>
